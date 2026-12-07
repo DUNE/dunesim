@@ -80,7 +80,12 @@ dune_physics_list_fastoptical:
 } 
 
 dune_physics_list_supernova: @local::dune_physics_list_fastoptical
-dune_physics_list_supernova.PhysicsListName: "QGSP_BERT_HP_EMZ"
+dune_physics_list_supernova.PhysicsListName: "QGSP_BIC_AllHP"
+# NuDEX for high-precision de-excitation cascade simulation for neutron captures.
+# Ref: https://geant4.web.cern.ch/documentation/dev/prm_html/PhysicsReferenceManual/hadronic/LowEnergyNeutron/NuDEX.html
+dune_physics_list_supernova.enableNuDEX: true
+# Correlated sampling in ParticleHP to ensure energy and baryon number conservation in alpha simulations.
+dune_physics_list_supernova.enableParticleHPCorrelatedSampling: true
 
 
 ##
