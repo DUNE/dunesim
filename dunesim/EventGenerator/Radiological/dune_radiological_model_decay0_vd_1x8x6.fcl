@@ -2,12 +2,13 @@
 
 BEGIN_PROLOG
 ##################################
-# Decay0 Radiological Model v3.5 #
+# Decay0 Radiological Model v3.7 #
 ##################################
 
 # This is MASSIVELY dependent on the geometry
 # Convinced myself that best is to have four 1cm thin vertical planes on sides (along x-drift in rotated VD geo) to emulate external backgrounds coming in through cryostat (but NO PLANE at the horizontal Cathode that is realistically positioned on the inside at half height in the VD), and then just one 1cm thin plane on top, all approx. 25cm offset from active TPC. This should more accurately represent the worst case scenario in the FD VD. - J. Reichenbacher (08/14/2023)
-# v3.1.5.VD-02272024/Juergen Reichenbacher: Changed external background planes on East and West face to be placed 6 cm behind gdml-wise mis-placed wall Arapucas and attenuated/upscaled those gamma BGs accordingly to match FD2
+# v3.5.VD-02272024/Juergen Reichenbacher: Changed external background planes on East and West face to be placed 6 cm behind gdml-wise mis-placed wall Arapucas and attenuated/upscaled those gamma BGs accordingly to match FD2
+# v3.7.VD-12082026/Jieran Shen: Added alpha-emitting Th232 daughters following bxdecay0 v1.2.2 release. Apply proper branching ratio for Bi212->Tl208. (-> see dune_radiological_model_decay0_vd_common.fcl)
 
 
 dunevd10kt_1x8x6_42Kfrom42Ar_in_upperCathodeMesh:           @local::dune10kt_42Kfrom42Ar_in_LAr

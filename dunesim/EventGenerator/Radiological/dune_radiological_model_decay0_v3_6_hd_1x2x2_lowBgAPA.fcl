@@ -1,0 +1,17 @@
+#include "dune_radiological_model_decay0_v3_6_hd_1x2x2.fcl"
+
+BEGIN_PROLOG
+##################################
+# Decay0 Radiological Model v3.6 #
+##################################
+
+#  _lowBgAPA version of dune_radiological_model_decay0_v3_6_hd_1x2x2.fcl: 0. BqPercc for external BGs on inner APA plane to simulate only internal BGs on shielded inner APA of FD1
+#  The generic '1x2x6' external background names are given the dune10kt_1x2x2_lowBgAPA_* values.  -Jieran Shen (12/15/2026)
+
+dune10kt_1x2x6_gammas_from_cavernwall_atLAr: @local::dune10kt_1x2x2_lowBgAPA_gammas_from_cavernwall_atLAr
+dune10kt_1x2x6_gammas_from_foam_atLAr: @local::dune10kt_1x2x2_lowBgAPA_gammas_from_foam_atLAr
+dune10kt_1x2x6_neutrons_from_cavernwall_atLAr: @local::dune10kt_1x2x2_lowBgAPA_neutrons_from_cavernwall_atLAr
+dune10kt_1x2x6_CryostatNGammas_from_CavernNeutrons_atLAr: @local::dune10kt_1x2x2_lowBgAPA_CryostatNGammas_from_CavernNeutrons_atLAr
+dune10kt_1x2x6_CavernNGammas_atLAr: @local::dune10kt_1x2x2_lowBgAPA_CavernNGammas_atLAr
+
+END_PROLOG

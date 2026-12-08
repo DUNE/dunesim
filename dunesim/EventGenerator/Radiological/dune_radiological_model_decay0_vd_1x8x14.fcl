@@ -2,14 +2,15 @@
 
 BEGIN_PROLOG
 ##################################
-# Decay0 Radiological Model v3.6 #
+# Decay0 Radiological Model v3.7 #
 ##################################
 
 # This is MASSIVELY dependent on the geometry
 # Convinced myself that best is to have four 1cm thin vertical planes on sides (along x-drift in rotated VD geo) to emulate external backgrounds coming in through cryostat (but NO PLANE at the horizontal Cathode that is realistically positioned on the inside at half height in the VD), and then just one 1cm thin plane on top, all approx. 25cm offset from active TPC. This should more accurately represent the worst case scenario in the FD VD. - J. Reichenbacher (08/14/2023)
-#  VD 1x8x14 version v3.1.4 is same as VD 1x8x6 version v3.1.4, except external backgrounds extend to z=2174cm and upper cathode mesh BGs have geometry caused larger 'rate' values by factor 2.1364  -JReichenbacher (10/13/2023)
-#  VD 1x8x14 version v3.1.5 is same as VD 1x8x6 version v3.1.5, except external backgrounds extend to z=2195cm and upper cathode mesh BGs have geometry caused larger 'rate' values by factor 2.1364  -JReichenbacher (2/28/2024)
-#  VD 1x8x14 version v3.1.6 is same as VD 1x8x6 version v3.1.4 again, except external backgrounds extend to z=2195cm and upper cathode mesh BGs have geometry caused larger 'rate' values by factor 2.1364  -JReichenbacher (4/20/2024)
+#  VD 1x8x14 version v3.4 is same as VD 1x8x6 version v3.4, except external backgrounds extend to z=2174cm and upper cathode mesh BGs have geometry caused larger 'rate' values by factor 2.1364  -JReichenbacher (10/13/2023)
+#  VD 1x8x14 version v3.5 is same as VD 1x8x6 version v3.5, except external backgrounds extend to z=2195cm and upper cathode mesh BGs have geometry caused larger 'rate' values by factor 2.1364  -JReichenbacher (2/28/2024)
+#  VD 1x8x14 version v3.6 is same as VD 1x8x6 version v3.4 again, except external backgrounds extend to z=2195cm and upper cathode mesh BGs have geometry caused larger 'rate' values by factor 2.1364  -JReichenbacher (4/20/2024)
+#  VD 1x8x14 version v3.7 is same as VD 1x8x14 version v3.6, plus Added alpha-emitting Th232 daughters following bxdecay0 v1.2.2 release. Apply proper branching ratio for Bi212->Tl208. (-> see dune_radiological_model_decay0_vd_common.fcl)  -Jieran Shen (12/08/2026)
 #  All geometry agnostic external backgrounds that are the same for all HD and VD FHiCLs have identical filenames and start now with 'FD' in front of filename  -JReichenbacher (4/20/2024)
 
 

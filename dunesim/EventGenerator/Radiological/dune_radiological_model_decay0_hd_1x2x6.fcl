@@ -2,13 +2,14 @@
 
 BEGIN_PROLOG
 ##################################
-# Decay0 Radiological Model v3.6 #
+# Decay0 Radiological Model v3.7 #
 ##################################
 
-#  v3.1.5-12112023/Juergen Reichenbacher: As APA electronics boards in geometry break Wire-Cell reco, added fix for those backgrounds, independent now of boards being present in geometry (-> dune10kt_1x2x6_gammas_in_APAboards)
+#  v3.5-12112023/Juergen Reichenbacher: As APA electronics boards in geometry break Wire-Cell reco, added fix for those backgrounds, independent now of boards being present in geometry (-> dune10kt_1x2x6_gammas_in_APAboards)
 #                 /removed also historic model v2 early Rn222 daughters from the plate-out decay chain on PDS (starts now with Pb210, as pointed out by Laura Paulucci)
-#  v3.1.6-03082024/Juergen Reichenbacher: gamma BGs in LAr on center APA of HD 1x2x6(2) need to be attenuated by 40.0 cm of dead wall LAr using Lambda(E[MeV]) parameterization (JR 3/7/2024) to match FD1 outer APAs
+#  v3.6-03082024/Juergen Reichenbacher: gamma BGs in LAr on center APA of HD 1x2x6(2) need to be attenuated by 40.0 cm of dead wall LAr using Lambda(E[MeV]) parameterization (JR 3/7/2024) to match FD1 outer APAs
 #                                         rate only of neutron BG at center APA of HD 1x2x6(2) need to be reduced by 1/e (LArSoft fitted neutron attenuation length of ~40 cm in LAr) to match FD1 outer APAs
+#  v3.7-12082026/Jieran Shen: Added alpha-emitting Th232 daughters following bxdecay0 v1.2.2 release. Apply proper branching ratio for Bi212->Tl208. (-> see dune_radiological_model_decay0_hd_common.fcl)
 
 
 dune10kt_1x2x6_gammas_from_cavernwall_atLAr.PathToFile: "Flux/Radionuclides/v03_06/"

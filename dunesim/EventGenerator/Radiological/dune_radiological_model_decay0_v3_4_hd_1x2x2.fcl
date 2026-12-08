@@ -2,7 +2,7 @@
 
 BEGIN_PROLOG
 #  ==================================================================================================================================================================================================================================
-#  HD 1x2x2 version v3.1.4 is same as HD 1x2x6 version v3.1.4, except external backgrounds stop at z=490cm and face plane at z=490cm is left out to make it more representative for a 10 kton HD module  -JReichenbacher (09/15/2023)
+#  HD 1x2x2 version v3.4 is same as HD 1x2x6 version v3.4, except external backgrounds stop at z=490cm and face plane at z=490cm is left out to make it more representative for a 10 kton HD module  -JReichenbacher (09/15/2023)
 #  (and a 5th plane at z=490cm is missing on purpose)  -JReichenbacher (09/15/2023)
 #  For details of modeling and activity of external backgrounds, please refer to dune_radiological_model_decay0_v3_4_hd_1x2x6.fcl
 #  This is MASSIVELY dependent on the geometry
