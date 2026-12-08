@@ -2,7 +2,7 @@
 
 BEGIN_PROLOG
 ##################################
-# Decay0 Radiological Model v3.4 #
+# Decay0 Radiological Model v3.5 #
 ##################################
 
 # -JReichenbacher (01/11/2017)
@@ -18,9 +18,10 @@ BEGIN_PROLOG
 #  v3.0-19072021/Pierre Lasorak: Copy and past dune_radiological_model.fcl, and addapt to decay0
 #  v3.1-05052023/Juergen Reichenbacher: Incorporate full 10kton geometry propagated external backgrounds (Gleb Sinev's TGraphs), 232Th decay chain, 220Rn in LAr, and more conservative APA radioimpurities
 #  v3.1.1-05162023/Juergen Reichenbacher: Incorporate more and worst shotcrete case full 10kton geometry propagated external backgrounds (use Juergen's scaled and normalized TGraphs that used Gleb Sinev's background propagation sim files), 232Th decay chain, 220Rn in LAr, and more conservative APA radioimpurities
-#  v3.1.2-06132023/Juergen Reichenbacher: Increased external background rates by area factor of 1.3687 (= cryostat surface / argon surface) and foamGammas rate by 4pi/2pi correction
-#  v3.1.3-08222023/Juergen Reichenbacher: Reduced activity in APA steel to numbers measured at South Dakota (SDSMT+SURF) for APA steel sample from Daresbury production site
-#  v3.1.4-09142023/Juergen Reichenbacher: Included backgrounds from APA electronics boards based on SDSMT assays of FR4 Sussex boards and changed activity in CPA to assayed FR4 activities too (CPA->3mm =>adjusted K42&RnDaughters on CPA)
+#  v3.2-06132023/Juergen Reichenbacher: Increased external background rates by area factor of 1.3687 (= cryostat surface / argon surface) and foamGammas rate by 4pi/2pi correction
+#  v3.3-08222023/Juergen Reichenbacher: Reduced activity in APA steel to numbers measured at South Dakota (SDSMT+SURF) for APA steel sample from Daresbury production site
+#  v3.4-09142023/Juergen Reichenbacher: Included backgrounds from APA electronics boards based on SDSMT assays of FR4 Sussex boards and changed activity in CPA to assayed FR4 activities too (CPA->3mm =>adjusted K42&RnDaughters on CPA)
+#  v3.5-12082026/Jieran Shen: Added alpha-emitting Th232 daughters following bxdecay0 v1.2.2 release. Apply proper branching ratio for Bi212->Tl208.
 #  ==================================================================================================================================================================================================================================
 
 
@@ -104,12 +105,19 @@ dune10kt_1x2x6_232Th_chain_in_CPA:{ // again beware of geometry change here
    module_type: "Decay0Gen"
    volume_gen:".*Cathode.*"
    material: ".*"
-   decay_chain:{ # ALL THESE ARE ASSUMED TO BE @ EQUILIBRIUM!! Use decay_chain w/ isotope_x instead of Nuclide as a first for 232Th decay chain (JR 27Sept2022)
-      isotope_0:"Ra228"  # 232Th not yet defined in BxDecay0 (cf. https://github.com/BxCppDev/bxdecay0#list-of-standard-radioactive-isotopes-backgroundcalibration)
-      isotope_1:"Ac228"
-      isotope_2:"Pb212"  # 228Th, 224Ra, 220Rn, 216Po all not yet defined in BxDecay0
-      isotope_3:"Bi212"  # for Bi212+Po212
-      isotope_4:"Tl208"
+   # Assuming Secular-equilibrium.
+   decay_chain:{
+      isotope_0:"Th232"
+      isotope_1:"Ra228"
+      isotope_2:"Ac228"
+      isotope_3:"Th228"
+      isotope_4:"Ra224"
+      isotope_5:"Rn220"
+      isotope_6:"Po216"
+      isotope_7:"Pb212"
+      isotope_8:"Bi212+Po212"
+      isotope_9:"Tl208"
+      activity_scale_9:0.3594 # Bi212 -> Tl208 branching ratio
    }
    BqPercc: 3.8e-3
    # new SDSMT FR4 assay result on 232Th is 7.2 Bq/kg and thickness of CPA changed back to 3 mm with measured density of 1.75 g/cm^3 -JReichenbacher (09/14/2023)
@@ -251,12 +259,23 @@ dune10kt_220Rn_chain_212PbOnly_in_LAr:{
    @table::dune10kt_39Ar_in_LAr
    BqPercc:0.00000015252 # 0.00000045756 of Rn222 divided by 3 for Rn220 rate minus the 67.2% on the cathode (not sure about x-distribution/rate -JReichenbacher 05/16/2023)
    isotope: @erase
-   decay_chain:{ # ALL THESE ARE ASSUMED TO BE @ EQUILIBRIUM!! Use decay_chain w/ isotope_x instead of Nuclide as a first for 232Th decay chain (JR 27Sept2022)
-    isotope_0:"Pb212"  # 228Th, 224Ra, 220Rn, 216Po all not yet defined in BxDecay0 (cf. https://github.com/BxCppDev/bxdecay0#list-of-standard-radioactive-isotopes-backgroundcalibration)
-    isotope_1:"Bi212"  # for Bi212+Po212
+   decay_chain:{ # Assuming secular equilibrium.
+    isotope_0:"Pb212"
+    isotope_1:"Bi212+Po212"
     isotope_2:"Tl208"
+    activity_scale_2:0.3594 # Bi212 -> Tl208 branching ratio
    }
    distrib_x:"259.482+1.58444*TMath::Abs(x)-0.00214077*x*x+1.95097e-06*TMath::Power(TMath::Abs(x),3)"
+}
+
+dune10kt_220Rn_chain_220RnOnly_in_LAr:{
+   @table::dune10kt_220Rn_chain_212PbOnly_in_LAr
+   BqPercc: 0.000000465 # 0.000001395 Rn222 activity divided by 3 for the Rn220 chain. Rn220 is neutral; Po216 has a 0.145 s half-life.
+   distrib_x: @erase
+   decay_chain:{ # Short-lived Rn daughters, assumed to be uniformly distributed in LAr. Po216 daughters are split between LAr and cathode.
+    isotope_0:"Rn220"
+    isotope_1:"Po216"
+   }
 }
 
 dune10kt_220Rn_chain_from212Pb_in_CPA:{
@@ -267,10 +286,11 @@ dune10kt_220Rn_chain_from212Pb_in_CPA:{
    BqPercc: 9.348e-4 # 2.8043e-3 from 222Rn decay chain divided by 3 corresponding to SD Mines assay results for ProtoDUNE Cu-getter and mol-sieve filter materials  -JReichenbacher (09/14/2023)
    distrib_x: @erase
    isotope: @erase
- decay_chain:{ # ALL THESE ARE ASSUMED TO BE @ EQUILIBRIUM!! Use decay_chain w/ isotope_x instead of Nuclide as a first for 232Th decay chain (JR 27Sept2022)
-    isotope_0:"Pb212"  # 228Th, 224Ra, 220Rn, 216Po all not yet defined in BxDecay0 (cf. https://github.com/BxCppDev/bxdecay0#list-of-standard-radioactive-isotopes-backgroundcalibration)
-    isotope_1:"Bi212"  # for Bi212+Po212
+ decay_chain:{ # Assuming secular equilibrium.
+    isotope_0:"Pb212"
+    isotope_1:"Bi212+Po212"
     isotope_2:"Tl208"
+    activity_scale_2:0.3594 # Bi212 -> Tl208 branching ratio
  }
 }
 
