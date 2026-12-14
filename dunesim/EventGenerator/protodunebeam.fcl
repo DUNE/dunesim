@@ -1,76 +1,5 @@
 BEGIN_PROLOG
 
-  #h4_beam_file_service_pdhd: {
-  #   FileName:  "dummy.root"
-  #  
-  #   # The tree names from the beam simulation files
-  #   TOF1TreeName:      "VirtualDetector/TOF1"
-  #   BPROF1TreeName:    "VirtualDetector/BPROF1"
-  #   BPROF2TreeName:    "VirtualDetector/BPROF2"
-  #   BPROF3TreeName:    "VirtualDetector/BPROF3"
-  #   TRIG1TreeName:     "VirtualDetector/TRIG1"
-  #   BPROFEXTTreeName:  "VirtualDetector/BPROFEXT"
-  #   BPROF4TreeName:    "VirtualDetector/BPROF4"
-  #   TRIG2TreeName:     "VirtualDetector/TRIG2"
-  #   NP04frontTreeName: "Detector/NP04front"
-  #  
-  #   # Set true to use the data driven method for the primary beam particle
-  #   UseDataDrivenPrimary: false
-  #  
-  #   # In the beam simulation particles at the front face are saved in a 20m x 20m box
-  #   # To save time we can choose a 10m x 10m box instead
-  #   ReduceNP04frontArea: true
-  #  
-  #   StartEvent: 0
-  #   # From protoDUNE_gensingle.fcl
-  #   # Updated geometry values:
-  #   BeamX: -4.994 # In cm
-  #   BeamY: 455.649
-  #   BeamZ: -274.734
-  #   Verbose: false 
-  #   IncludeAnti: true
-  #  
-  #   SamplingFileName: "dummy.root"
-  #   ResolutionFileName: "dummy2.root"
-  #   Seed: 0
-  #  
-  #   MaxSamples: 10000
-  #  
-  #   BeamThetaShift: 0.0114276
-  #   BeamPhiShift: -0.0761654
-  #  
-  #   ###New rotations - same final z axis as those 
-  #   ###from Paola, but the X axis is kept horizontal 
-  #   RotateMonitorYZ: 11.4328
-  #   RotateMonitorXZ: -10.7985
-  #  
-  #   L1: 1.98
-  #   L2: 1.69472
-  #   L3: 2.11666
-  #   BeamBend: .12003
-  #  
-  #  
-  #   ## New parameters for momentum spectrometer
-  #   LMag: 2.1645
-  #   NominalP: "1"
-  #   B: 1.294817
-  #  
-  #  
-  #   # Position of the beam monitor positions in z in [mm]
-  #   BPROFEXTPosZ:  707555 #707479 -- old values
-  #   BPROF4PosZ :   716124 #716048
-  #   TRIG2PosZ:     716296
-  #   NP04frontPosZ: 717243
-  #  
-  #   # Intensity variables
-  #   Intensity: 1.e6 # Number of interactions on the secondary target in one spill
-  #   ReadoutWindow: 3.0 # In milliseconds
-  #   BeamSpillLength: 4.8 # In seconds
-  #  
-  #   SaveOutputTree: false
-
-  #}
-
 protodune_beam:
 {
  module_type:  "ProtoDUNEBeam"
@@ -81,12 +10,12 @@ protodune_beam:
  # From protoDUNE_gensingle.fcl
  # Updated geometry values:
  BeamX: 8.905247 # In cm
- BeamY: 461.749224 
+ BeamY: 461.749224
  BeamZ: -196.11
  BeamThetaShift: 0.0114276
  BeamPhiShift: -0.0761654
  RotateXZ: 0.0 #-11.844 # In degrees
- RotateYZ: 0.0 #11.107 
+ RotateYZ: 0.0 #11.107
 
  ## Jake Calcutt: Replacing angles for opposite order rotations
  ##       RotateX --> RotateY
@@ -128,7 +57,7 @@ protodune_beam:
  ReadoutWindow: 3.0 # In milliseconds
  BeamSpillLength: 4.8 # In seconds
 
- T_Resolution: 1.0  # sigmas 
+ T_Resolution: 1.0  # sigmas
  Pos_Resolution: 1.0  # sigmas
  Ch_Efficiency: 1.0  # percentage
 
@@ -136,11 +65,29 @@ protodune_beam:
 
 }
 
-protodune_triggeredbeam:
-{
- module_type:  "ProtoDUNETriggeredBeam"
- FileName:  "dummy.root"
+###############################################################################
+# ProtoDUNETriggeredBeam
+#
+# The configuration is split in two:
+#  - H4BeamFileService (h4_beam_file_service_* / h2_beam_file_service_*):
+#    beam simulation tree names, beamline geometry and the beam axis. It reads
+#    the file and does all the coordinate transformations.
+#  - The ProtoDUNETriggeredBeam module (*_triggeredbeam): event building
+#    (overlays) and the beam instrumentation emulation.
+#
+# Beam axis: with UseGeometryBeamAxis: true the beam direction, and the x,y
+# of the beam axis at BeamZ, are taken from the local z axis of the
+# BeamAxisVolume in the detector geometry (the beam plug). With
+# UseGeometryBeamAxis: false they come from BeamX/BeamY and the direction of
+# the beam simulation. In both cases BeamThetaShift/BeamPhiShift [rad] tilt
+# the axis further, and the beam monitors follow the same rotation as the
+# generated particles.
+###############################################################################
 
+### ProtoDUNE-SP / ProtoDUNE-HD (H4 beamline)
+
+h4_beam_file_service_pdsp:
+{
  # The tree names from the beam simulation files
  TOF1TreeName:      "VirtualDetector/TOF1"
  BPROF1TreeName:    "VirtualDetector/BPROF1"
@@ -152,53 +99,59 @@ protodune_triggeredbeam:
  TRIG2TreeName:     "VirtualDetector/TRIG2"
  NP04frontTreeName: "Detector/NP04front"
 
- # Set true to use the data driven method for the primary beam particle
- UseDataDrivenPrimary: false
-
  # In the beam simulation particles at the front face are saved in a 20m x 20m box
  # To save time we can choose a 10m x 10m box instead
  ReduceNP04frontArea: true
 
- StartEvent: 0
- # From protoDUNE_gensingle.fcl
- # Updated geometry values:
- BeamX: -4.994 # In cm
- BeamY: 448.449 
+ # Plane (z in cm) where the front face of the beam simulation is placed
  BeamZ: -129.804
- Verbose: false 
- IncludeAnti: true
 
- SamplingFileName: "dummy.root"
- ResolutionFileName: "dummy2.root"
- Seed: 0
+ # Beam axis along the beam plug
+ UseGeometryBeamAxis: true
+ BeamAxisVolume: "volBeamPlugMod"
+ # For UseGeometryBeamAxis: false, the equivalent values are
+ #   BeamX: -5.000
+ #   BeamY: 448.449
 
- MaxSamples: 10000
+ # G4beamline centerline (beam monitor) frame -> NP04front frame.
+ # From fit_centerline_rotation.py on H4_v34b 0.5 GeV and -1 GeV files
+ CenterlineRotation: {
+   YawY:   -10.530
+   PitchX:  11.482
+   RollZ:   -1.154
+ }
 
- BeamThetaShift: 0.0114276
- BeamPhiShift: -0.0761654
+ # Position of the beam monitors along the centerline in [mm]
+ BPROFEXTPosZ:  707555 #707479 -- old values
+ BPROF4PosZ :   716124 #716048
+ TRIG2PosZ:     716296
+ NP04frontPosZ: 717243
+}
 
- ###New rotations - same final z axis as those 
- ###from Paola, but the X axis is kept horizontal 
- RotateMonitorYZ: 11.4328
- RotateMonitorXZ: -10.7985
+# For ProtoDUNE-HD the coordinate system changed with respect to
+# ProtoDUNE-SP: the old (0,0,0) point is now at (0,7.2,-144.93), so the
+# front-face plane moves. The HD geometry (protodunehd_v8) has a different
+# beam plug, volBeamPlIIMod. Its axis (theta 15.561, phi -132.116 deg) lies
+# along the G4beamline centerline and crosses BeamZ at (-8.271, 455.666).
+# (The beam pipe axis is parallel and crosses at (-8.000, 455.649).)
+h4_beam_file_service_pdhd: @local::h4_beam_file_service_pdsp
+h4_beam_file_service_pdhd.BeamZ: -274.734    # -129.804 + -144.93
+h4_beam_file_service_pdhd.BeamAxisVolume: "volBeamPlIIMod"
+# For UseGeometryBeamAxis: false: BeamX: -8.271, BeamY: 455.666
+
+protodune_triggeredbeam:
+{
+ module_type:  "ProtoDUNETriggeredBeam"
 
  L1: 1.98
  L2: 1.69472
  L3: 2.11666
  BeamBend: .12003
 
-
  ## New parameters for momentum spectrometer
  LMag: 2.1645
- NominalP: "1"
+ NominalP: 1
  B: 1.294817
-
-
- # Position of the beam monitor positions in z in [mm]
- BPROFEXTPosZ:  707555 #707479 -- old values
- BPROF4PosZ :   716124 #716048
- TRIG2PosZ:     716296
- NP04frontPosZ: 717243
 
  # Intensity variables
  Intensity: 1.e6 # Number of interactions on the secondary target in one spill
@@ -206,28 +159,15 @@ protodune_triggeredbeam:
  BeamSpillLength: 4.8 # In seconds
 
  SaveOutputTree: false
-
 }
 
-# For ProtoDUNE-HD we need to account for the change in coordinate system
-# with respect to ProtoDUNE-SP. In the new coordinate system, the old
-# (0,0,0) point is now at (0,7.2,-144.93)
 protodunehd_triggeredbeam: @local::protodune_triggeredbeam
-protodunehd_triggeredbeam.BeamY: 455.649     # 448.449 + 7.2
-protodunehd_triggeredbeam.BeamZ: -274.734    # -129.804 + -144.93
-
-h4_beam_file_service_pdhd: @local::protodunehd_triggeredbeam
-h4_beam_file_service_pdhd.module_type: @erase
-h4_beam_file_service_pdsp: @local::protodune_triggeredbeam
-h4_beam_file_service_pdsp.module_type: @erase
 
 
-### For ProtoDUNE-DP
-protodunedp_triggeredbeam:
+### ProtoDUNE-DP / ProtoDUNE-VD (H2 beamline)
+
+h2_beam_file_service_pddp:
 {
- module_type:  "ProtoDUNETriggeredBeam"
- FileName:  "dummy.root"
-
  # The tree names from the beam simulation files
  TOF1TreeName:      "VirtualDetector/TOF1"
  BPROF1TreeName:    "VirtualDetector/BPROF1"
@@ -238,75 +178,61 @@ protodunedp_triggeredbeam:
  TRIG2TreeName:     "VirtualDetector/TRIG2"
  NP04frontTreeName: "Detector/NP02front"
 
- # Set true to use the data driven method for the primary beam particle
- UseDataDrivenPrimary: false
+ IsNP02: true
+ # Rotation about the G4beamline vertical [deg], followed by the axis
+ # mapping detector x = G4BL y, detector y = -G4BL x. Equivalent to the
+ # previous -126.3 deg with the old (y, x, -z) mapping.
+ NP02Rotation: 53.7
 
  # In the beam simulation particles at the front face are saved in a 20m x 20m box
  # To save time we can choose a 10m x 10m box instead
  ReduceNP04frontArea: true
 
- StartEvent: 0
  ##Given by Slavic Galymov
  #BeamX: 149.6 # In cm
- #BeamY: 94.8 
+ #BeamY: 94.8
  #BeamZ: 194.6
-
+ UseGeometryBeamAxis: false
  BeamX: 132.33
  BeamY: -421.7
-
- #BeamX: -421.7
- #BeamY: 132.33
-
  BeamZ: 592.0
 
- NP02XDrift: true
- NP02Rotation: -126.3
+ # G4beamline centerline (beam monitor) frame -> NP02front frame.
+ # From fit_centerline_rotation.py --front Detector/NP02front on
+ # H2_v27c_1GeV_005269_20260619T075640Z_365216_124_20260626T172731.root
+ # (3471 particles, 0.75 mrad median residual). The roll matches rotZ=34.3
+ # in the H2 deck. In the NP02 detector frame the monitor axis is 7.4 deg
+ # below horizontal and at 45 deg in y/z.
+ CenterlineRotation: {
+   YawY:   -8.733
+   PitchX:  7.436
+   RollZ:  33.570
+ }
 
- Verbose: false 
- IncludeAnti: true
+ # Position of the beam monitors along the centerline in [mm]
+ BPROFEXTPosZ:  30000 ##semi-dummy value. similar in distance to the NP04 values
+ BPROF4PosZ :   39692
+ TRIG2PosZ:     39864 #What is this supposed to be
+ NP04frontPosZ: 40610
+}
 
- SamplingFileName: "dummy.root"
- ResolutionFileName: "dummy2.root"
- Seed: 0
+protodunedp_triggeredbeam:
+{
+ module_type:  "ProtoDUNETriggeredBeam"
 
- MaxSamples: 10000
-
- BeamThetaShift: 0.
- BeamPhiShift:   0.
-
- ###New rotations - same final z axis as those 
- ###from Paola, but the X axis is kept horizontal 
-
- #7.7deg below horizontal
- #45 degree between y/z in horizontal plane
- #
- #X is vertical
- RotateMonitorYZ: -44.4857
- RotateMonitorXZ: -169.1752
-
- ## 
+ ##
  L1: 1.857
  L2: 1.863
  L3: 2.851
  BeamBend: .05792
-
- IsNP02: true
-
 
  ## New parameters for momentum spectrometer
  ## Calculated by comparing to PDSP
  ## Lhd = BeamBendhd * (Lsp/BeamBendsp)
  ## Same B field
  LMag: 1.044470882
- NominalP: "1"
+ NominalP: 1.0
  B: 1.294817
-
-
- # Position of the beam monitor positions in z in [mm]
- BPROFEXTPosZ:  30000 ##semi-dummy value. similar in distance to the NP04 values
- BPROF4PosZ :   39692
- TRIG2PosZ:     39864 #What is this supposed to be
- NP04frontPosZ: 40610
 
  # Intensity variables
  Intensity: 1.e6 # Number of interactions on the secondary target in one spill
@@ -314,15 +240,21 @@ protodunedp_triggeredbeam:
  BeamSpillLength: 4.8 # In seconds
 
  SaveOutputTree: false
-
 }
 
 protodunevd_triggeredbeam: @local::protodunedp_triggeredbeam
-protodunevd_triggeredbeam.BeamX: 149.6
-protodunevd_triggeredbeam.BeamY: 427.2
-protodunevd_triggeredbeam.BeamZ: -277.2
 
-h2_beam_file_service_pdvd: @local::protodunevd_triggeredbeam
-h2_beam_file_service_pdvd.module_type: @erase
+# The beam axis is the beam plug (volBeamPlIIMod) of protodunevd_v6. Its axis
+# (theta 45.519, phi -100.873 deg) crosses BeamZ at (164.855, 426.850).
+# The v5 plug is misplaced (crosses at x = 248.2 with a 5.5 deg dip), so use
+# UseGeometryBeamAxis: false with v5 or older geometries.
+h2_beam_file_service_pdvd: @local::h2_beam_file_service_pddp
+h2_beam_file_service_pdvd.BeamZ: -277.2
+h2_beam_file_service_pdvd.UseGeometryBeamAxis: true
+h2_beam_file_service_pdvd.BeamAxisVolume: "volBeamPlIIMod"
+h2_beam_file_service_pdvd.BeamX: @erase
+h2_beam_file_service_pdvd.BeamY: @erase
+# For UseGeometryBeamAxis: false: BeamX: 164.855, BeamY: 426.850
+# (the values used before v6 were BeamX: 149.6, BeamY: 427.2)
 
 END_PROLOG
