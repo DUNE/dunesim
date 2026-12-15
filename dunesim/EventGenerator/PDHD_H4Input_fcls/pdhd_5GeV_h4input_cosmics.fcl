@@ -105,4 +105,4 @@ source:
   #maxEvents:   10
   #skipEvents: 1
 }
-physics.producers.generator.NominalP: "5"
+physics.producers.generator.NominalP: 5.0

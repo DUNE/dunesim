@@ -5,8 +5,11 @@ art_make_library( LIBRARY_NAME ProtoDUNETriggeredBeamUtils
 		  SOURCE ProtoDUNETriggeredBeamUtils.cxx
 		  LIBRARIES
                        fhiclcpp::fhiclcpp
+                       fhiclcpp::types
+                       cetlib_except::cetlib_except
 		       ROOT::Core
 		       ROOT::Physics
+		       ROOT::Tree
 	        )
 
 cet_make_exec( NAME runEventCounter
@@ -32,6 +35,9 @@ simple_plugin(H4BeamFileService "service"
               messagefacility::MF_MessageLogger
               ${CETLIB_LIBS}
 	      ProtoDUNETriggeredBeamUtils
+	      larcorealg::Geometry
+	      larcore::Geometry_Geometry_service
+	      ROOT::Geom
 )
 
 simple_plugin( H4BeamFileTester "module"
